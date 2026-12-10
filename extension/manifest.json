@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Irisx1 — Autonomous Browser Agent",
+  "short_name": "Irisx1",
+  "version": "1.0.0",
+  "description": "An autonomous AI agent that sees, clicks, types, scrolls and navigates the web for you, with a visible live cursor.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Irisx1",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "debugger",
+    "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+I", "mac": "Alt+Shift+I" },
+      "description": "Open the Irisx1 side panel"
+    }
+  }
+}
